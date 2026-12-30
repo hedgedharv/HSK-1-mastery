@@ -1,0 +1,10 @@
+{
+  "name": "Harvey’s 中文",
+  "short_name": "Harvey’s 中文",
+  "description": "Personal Mandarin immersion and learning studio.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e1715",
+  "theme_color": "#101b19",
+  "lang": "en-GB"
+}
