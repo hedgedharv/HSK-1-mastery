@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Harvey's 中文阅读 — Mandarin Reader</title>
+<style>
+:root{--ink:#20342d;--muted:#78827a;--paper:#f5f3ec;--card:#fffefa;--line:#e5e2d8;--green:#315b49;--mint:#e6eee7;--gold:#b88a48;--shadow:0 12px 32px #263b2c0c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,select,input{font:inherit}button{cursor:pointer}header{max-width:980px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px 12px}.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand h1{font-family:Georgia,serif;font-size:clamp(25px,5vw,34px);letter-spacing:-1px;margin:0}.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}.mark{width:43px;height:43px;border-radius:15px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:24px}.intro{margin:22px 0 16px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.intro h2{font:clamp(28px,6vw,42px)/1.08 Georgia,serif;margin:7px 0}.intro p{color:var(--muted);margin:8px 0;line-height:1.5}.wrap{max-width:980px;margin:auto;padding:0 18px calc(50px + env(safe-area-inset-bottom))}.levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0}.level{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 4px;color:var(--ink);font-weight:800}.level small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:3px}.level.active{background:var(--green);color:white;border-color:var(--green)}.level.active small{color:#d7e6db}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.library{padding:16px}.library h3{font:22px Georgia,serif;margin:2px 0 12px}.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin-bottom:10px}.story-list{display:grid;gap:8px;max-height:620px;overflow:auto}.story{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:13px;padding:11px}.story.active{background:var(--mint);border-color:#d5e2d6}.story b{display:block;font-size:14px}.story span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.reader{padding:clamp(17px,4vw,30px);min-height:500px}.reader-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tag{display:inline-block;border-radius:999px;padding:5px 9px;background:var(--mint);color:var(--green);font-size:11px;font-weight:800}.reader h2{font:clamp(27px,5vw,39px)/1.15 Georgia,serif;margin:13px 0 5px}.subtitle{color:var(--muted);font-size:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:var(--ink);font-size:13px;font-weight:750}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.speed{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:8px 0 18px}.speed select{border:1px solid var(--line);border-radius:9px;padding:7px;background:#fff;color:var(--ink)}.story-text{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(22px,4vw,27px);line-height:2.05;letter-spacing:.01em}.sentence{border-radius:9px;padding:2px 3px;transition:background .15s}.sentence.current{background:#f7edcf}.sentence:focus{outline:2px solid #c6a76b}.sentence-tools{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 0}.sentence-tools button{font-size:12px}.translation{border-top:1px solid var(--line);margin-top:22px;padding-top:15px}.translation h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.translation p{margin:7px 0;line-height:1.55}.translation .py{color:var(--green);font-size:14px}.translation .en{color:#68736b;font-size:14px}.word-pop{margin-top:14px;padding:14px;background:#f2f5ef;border:1px solid #dce7dc;border-radius:14px}.word-pop .han{font:30px Georgia,serif}.word-pop .py{color:var(--green);margin-top:4px}.word-pop .en{color:#647067;margin-top:3px}.word-actions{display:flex;gap:7px;margin-top:10px}.footnote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px}.empty{padding:22px;color:var(--muted);text-align:center}.saved-count{font-size:11px;color:var(--muted);margin:12px 2px 0}.mobile-label{display:none}
+@media(max-width:700px){header{padding-left:15px;padding-right:15px}.wrap{padding-left:12px;padding-right:12px}.levels{gap:5px}.level{padding:10px 2px;font-size:12px}.level small{font-size:9px}.layout{grid-template-columns:1fr}.library{padding:12px}.library h3{font-size:19px}.story-list{display:flex;overflow-x:auto;max-height:none;padding-bottom:3px}.story{min-width:165px;max-width:190px}.reader{min-height:unset;border-radius:20px}.reader-top{display:block}.reader-top .tag{margin-top:4px}.toolbar{gap:6px}.btn{padding:10px 11px}.mobile-label{display:inline}.story-text{line-height:2.1}.translation{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div><h1>Harvey's 中文阅读</h1><small>Mandarin reading room</small></div><div class="mark">文</div></div>
+ <div class="intro"><div class="eyebrow">Read a little every day · 每天读一点儿</div><h2>让中文变得自然。</h2><p>Graded stories, one sentence at a time. Read first, reveal pinyin or English only when you need it.</p></div>
+</header>
+<div class="wrap">
+ <div class="levels" id="levels" aria-label="Choose HSK level"></div>
+ <div class="layout">
+  <aside class="panel library">
+   <h3>故事书 · Story library</h3>
+   <input class="search" id="search" type="search" placeholder="Search stories…" aria-label="Search stories">
+   <div class="story-list" id="storyList"></div>
+   <div class="saved-count" id="savedCount">0 saved words</div>
+  </aside>
+  <main class="panel reader" id="reader">
+   <div class="reader-top"><div><span class="tag" id="levelTag">HSK 1 · Beginner</span><h2 id="storyTitle">小红去超市</h2><div class="subtitle" id="storySubtitle">Xiao Hong goes to the supermarket</div></div></div>
+   <div class="toolbar">
+    <button class="btn primary" id="playBtn">▶ Read aloud</button>
+    <button class="btn" id="pauseBtn" disabled>Ⅱ Pause</button>
+    <button class="btn" id="stopBtn" disabled>■ Stop</button>
+    <button class="btn" id="toggleAllBtn">Show pinyin</button>
+    <button class="btn" id="englishBtn">Show English</button>
+   </div>
+   <div class="speed"><label for="rate">Voice speed</label><select id="rate"><option value=".72">Slow · 0.72×</option><option value=".85" selected>Gentle · 0.85×</option><option value="1">Normal · 1×</option><option value="1.12">Fast · 1.12×</option></select><span id="voiceStatus">Checking Mandarin voice…</span></div>
+   <div class="story-text" id="storyText"></div>
+   <div class="translation" id="translation" hidden><h4>Sentence translations</h4><div id="translationRows"></div></div>
+   <div class="word-pop" id="wordPop" hidden aria-live="polite"></div>
+   <div class="footnote">Tap a Chinese word to see its pinyin and meaning. Tap a sentence to reveal its full pinyin and translation. Voice playback uses the Mandarin voices installed in your browser or device.</div>
+  </main>
+ </div>
+</div>
+<script>
+const stories = [
+{level:1,id:"market",title:"小红去超市",en:"Xiao Hong goes to the supermarket",minutes:2,desc:"A simple shopping trip",sentences:[
+{zh:"昨天晚上，小红去了超市。",py:"Zuótiān wǎnshang, Xiǎo Hóng qù le chāoshì.",en:"Yesterday evening, Xiao Hong went to the supermarket.",words:[["昨天","zuótiān","yesterday"],["晚上","wǎnshang","evening"],["超市","chāoshì","supermarket"],["去了","qù le","went"]]},
+{zh:"她买了橙子和草莓。",py:"Tā mǎi le chéngzi hé cǎoméi.",en:"She bought oranges and strawberries.",words:[["买","mǎi","to buy"],["橙子","chéngzi","orange"],["草莓","cǎoméi","strawberry"],["和","hé","and"]]},
+{zh:"回家以后，她吃了一个橙子。",py:"Huí jiā yǐhòu, tā chī le yí ge chéngzi.",en:"After going home, she ate an orange.",words:[["回家","huí jiā","to go home"],["以后","yǐhòu","after"],["吃","chī","to eat"],["一个","yí ge","one (measure word)"]]},
+{zh:"她觉得橙子很好吃。",py:"Tā juéde chéngzi hěn hǎochī.",en:"She thinks the orange is delicious.",words:[["觉得","juéde","to think; to feel"],["很好吃","hěn hǎochī","very tasty"]]}
+]},
+{level:1,id:"saturday",title:"今天星期几？",en:"What day is it today?",minutes:2,desc:"Days and simple plans",sentences:[
+{zh:"今天星期六。",py:"Jīntiān xīngqīliù.",en:"Today is Saturday.",words:[["今天","jīntiān","today"],["星期六","xīngqīliù","Saturday"]]},
+{zh:"我早上八点起床。",py:"Wǒ zǎoshang bā diǎn qǐchuáng.",en:"I get up at eight in the morning.",words:[["早上","zǎoshang","morning"],["八点","bā diǎn","eight o'clock"],["起床","qǐchuáng","to get up"]]},
+{zh:"然后我去超市买东西。",py:"Ránhòu wǒ qù chāoshì mǎi dōngxi.",en:"Then I go to the supermarket to buy things.",words:[["然后","ránhòu","then"],["东西","dōngxi","things"]]},
+{zh:"晚上我在家看电视。",py:"Wǎnshang wǒ zài jiā kàn diànshì.",en:"In the evening I watch television at home.",words:[["在家","zài jiā","at home"],["看电视","kàn diànshì","to watch television"]]}
+]},
+{level:2,id:"homework",title:"作业做完了吗？",en:"Have you finished your homework?",minutes:3,desc:"Homework, time and past actions",sentences:[
+{zh:"小明今天有很多作业。",py:"Xiǎo Míng jīntiān yǒu hěn duō zuòyè.",en:"Xiao Ming has a lot of homework today.",words:[["很多","hěn duō","a lot"],["作业","zuòyè","homework"]]},
+{zh:"他下午先做数学，然后学习汉语。",py:"Tā xiàwǔ xiān zuò shùxué, ránhòu xuéxí Hànyǔ.",en:"In the afternoon, he does maths first, then studies Chinese.",words:[["下午","xiàwǔ","afternoon"],["先","xiān","first"],["数学","shùxué","mathematics"],["然后","ránhòu","then"]]},
+{zh:"晚上八点，朋友问他：“你做完了吗？”",py:"Wǎnshang bā diǎn, péngyou wèn tā: “Nǐ zuò wán le ma?”",en:"At eight in the evening, his friend asks: “Have you finished?”",words:[["问","wèn","to ask"],["做完","zuò wán","to finish doing"],["了吗","le ma","completed action question"]]},
+{zh:"小明说：“我做完了，但是我还要复习。”",py:"Xiǎo Míng shuō: “Wǒ zuò wán le, dànshì wǒ hái yào fùxí.”",en:"Xiao Ming says: “I've finished, but I still need to revise.”",words:[["说","shuō","to say"],["但是","dànshì","but"],["还要","hái yào","still need to"],["复习","fùxí","to revise"]]}
+]},
+{level:2,id:"weekend",title:"周末去见朋友",en:"Meeting a friend at the weekend",minutes:3,desc:"Plans and experiences",sentences:[
+{zh:"这个星期天，我打算跟朋友一起吃饭。",py:"Zhège xīngqītiān, wǒ dǎsuàn gēn péngyou yìqǐ chīfàn.",en:"This Sunday, I plan to eat with a friend.",words:[["打算","dǎsuàn","to plan"],["跟","gēn","with"],["一起","yìqǐ","together"]]},
+{zh:"我们很久没有见面了。",py:"Wǒmen hěn jiǔ méiyǒu jiànmiàn le.",en:"We haven't seen each other for a long time.",words:[["很久","hěn jiǔ","a long time"],["没有","méiyǒu","have not"],["见面","jiànmiàn","to meet"]]},
+{zh:"他问我最近工作怎么样。",py:"Tā wèn wǒ zuìjìn gōngzuò zěnmeyàng.",en:"He asks me how work has been recently.",words:[["最近","zuìjìn","recently"],["工作","gōngzuò","work"],["怎么样","zěnmeyàng","how; how is it"]]},
+{zh:"我说工作有一点儿忙，不过我很喜欢。",py:"Wǒ shuō gōngzuò yǒu yìdiǎnr máng, búguò wǒ hěn xǐhuan.",en:"I say work is a little busy, but I like it a lot.",words:[["有一点儿","yǒu yìdiǎnr","a little"],["忙","máng","busy"],["不过","búguò","however"],["喜欢","xǐhuan","to like"]]}
+]},
+{level:3,id:"new-city",title:"在一个新城市",en:"In a new city",minutes:4,desc:"Longer sentences and reasons",sentences:[
+{zh:"去年，我第一次一个人去了上海。",py:"Qùnián, wǒ dì yī cì yí ge rén qù le Shànghǎi.",en:"Last year, I went to Shanghai alone for the first time.",words:[["去年","qùnián","last year"],["第一次","dì yī cì","the first time"],["一个人","yí ge rén","alone"],["上海","Shànghǎi","Shanghai"]]},
+{zh:"刚到那里的时候，我不太认识路。",py:"Gāng dào nàli de shíhou, wǒ bú tài rènshi lù.",en:"When I had just arrived, I didn't really know the way.",words:[["刚","gāng","just; a moment ago"],["到","dào","to arrive"],["不太","bú tài","not very"],["认识路","rènshi lù","know the way"]]},
+{zh:"所以我用手机看地图，也问了一个热心的人。",py:"Suǒyǐ wǒ yòng shǒujī kàn dìtú, yě wèn le yí ge rèxīn de rén.",en:"So I used my phone to look at a map and also asked a helpful person.",words:[["所以","suǒyǐ","therefore; so"],["用","yòng","to use"],["地图","dìtú","map"],["热心","rèxīn","helpful; warm-hearted"]]},
+{zh:"他告诉我怎么去地铁站，还推荐了附近的一家小饭馆。",py:"Tā gàosu wǒ zěnme qù dìtiězhàn, hái tuījiàn le fùjìn de yì jiā xiǎo fànguǎn.",en:"He told me how to get to the underground station and recommended a small nearby restaurant.",words:[["告诉","gàosu","to tell"],["地铁站","dìtiězhàn","underground station"],["推荐","tuījiàn","to recommend"],["附近","fùjìn","nearby"],["饭馆","fànguǎn","restaurant"]]},
+{zh:"这次旅行让我觉得，学会一点儿汉语真的很有用。",py:"Zhè cì lǚxíng ràng wǒ juéde, xuéhuì yìdiǎnr Hànyǔ zhēn de hěn yǒuyòng.",en:"This trip made me feel that learning a little Chinese is genuinely useful.",words:[["旅行","lǚxíng","trip; travel"],["让","ràng","to make; let"],["学会","xuéhuì","to learn how to"],["真的","zhēn de","really"],["有用","yǒuyòng","useful"]]}
+]},
+{level:3,id:"learning",title:"我为什么学习汉语",en:"Why I am learning Chinese",minutes:4,desc:"Opinions, reasons and habits",sentences:[
+{zh:"我学习汉语已经有一段时间了。",py:"Wǒ xuéxí Hànyǔ yǐjīng yǒu yí duàn shíjiān le.",en:"I've been studying Chinese for some time now.",words:[["已经","yǐjīng","already"],["一段时间","yí duàn shíjiān","a period of time"]]},
+{zh:"一开始，我觉得汉字很难，也不太听得懂别人说的话。",py:"Yì kāishǐ, wǒ juéde Hànzì hěn nán, yě bú tài tīng de dǒng biérén shuō de huà.",en:"At first, I thought Chinese characters were difficult, and I couldn't really understand what other people said.",words:[["一开始","yì kāishǐ","at first"],["汉字","Hànzì","Chinese characters"],["听得懂","tīng de dǒng","can understand by listening"],["别人","biérén","other people"]]},
+{zh:"现在看电视剧的时候，我有时不用翻译也能明白意思。",py:"Xiànzài kàn diànshìjù de shíhou, wǒ yǒushí bú yòng fānyì yě néng míngbai yìsi.",en:"Now, when I watch TV dramas, sometimes I can understand the meaning without translating.",words:[["电视剧","diànshìjù","TV drama"],["有时","yǒushí","sometimes"],["不用","bú yòng","without needing to"],["翻译","fānyì","to translate"],["明白","míngbai","to understand"]]},
+{zh:"虽然我还不能说得很流利，但是我每天都在进步。",py:"Suīrán wǒ hái bù néng shuō de hěn liúlì, dànshì wǒ měitiān dōu zài jìnbù.",en:"Although I still can't speak very fluently, I am making progress every day.",words:[["虽然","suīrán","although"],["流利","liúlì","fluent"],["但是","dànshì","but"],["进步","jìnbù","to make progress"]]},
+{zh:"我希望有一天可以用汉语跟中国朋友自然地聊天。",py:"Wǒ xīwàng yǒu yì tiān kěyǐ yòng Hànyǔ gēn Zhōngguó péngyou zìrán de liáotiān.",en:"I hope that one day I can chat naturally with Chinese friends in Mandarin.",words:[["希望","xīwàng","to hope"],["有一天","yǒu yì tiān","one day"],["自然地","zìrán de","naturally"],["聊天","liáotiān","to chat"]]}
+]}
+];
+const levelNames={1:"Beginner",2:"Elementary",3:"Intermediate",4:"Upper intermediate",5:"Advanced",6:"Proficient"};
+let currentLevel=1,currentStory=stories[0],currentSentence=-1,showPy=false,showEn=false,utterance=null,playing=false,paused=false,queueIndex=0;
+let saved=JSON.parse(localStorage.getItem("harvey-reader-saved")||"[]");
+const $=id=>document.getElementById(id);
+function renderLevels(){ $("levels").innerHTML=[1,2,3,4,5,6].map(n=>'<button class="level '+(n===currentLevel?'active':'')+'" data-level="'+n+'">HSK '+n+'<small>'+levelNames[n]+'</small></button>').join("");}
+function filteredStories(){return stories.filter(s=>s.level===currentLevel&&((s.title+s.en+s.desc).toLowerCase().includes($("search").value.toLowerCase())));}
+function renderList(){const list=filteredStories();$("storyList").innerHTML=list.length?list.map(s=>'<button class="story '+(s.id===currentStory.id?'active':'')+'" data-id="'+s.id+'"><b>'+s.title+'</b><span>'+s.en+' · '+s.minutes+' min</span></button>').join(""):'<div class="empty">More stories for this level are coming soon.</div>'; }
+function renderStory(){stopVoice();currentSentence=-1;showPy=false;showEn=false;$("levelTag").textContent='HSK '+currentStory.level+' · '+levelNames[currentStory.level];$("storyTitle").textContent=currentStory.title;$("storySubtitle").textContent=currentStory.en;$("storyText").innerHTML=currentStory.sentences.map((s,i)=>'<span class="sentence" tabindex="0" role="button" data-sentence="'+i+'" aria-label="Reveal sentence '+(i+1)+'">'+s.zh+'</span>').join(" ");$("translation").hidden=true;$("translationRows").innerHTML="";$("wordPop").hidden=true;$("toggleAllBtn").textContent="Show pinyin";$("englishBtn").textContent="Show English";renderList();}
+function setTranslations(){const rows=currentStory.sentences.map((s,i)=>'<div style="margin:10px 0"><b>'+s.zh+'</b><p class="py">'+(showPy?s.py:'')+'</p><p class="en">'+(showEn?s.en:'')+'</p></div>').join("");$("translationRows").innerHTML=rows;$("translation").hidden=!(showPy||showEn);}
+function togglePinyin(){showPy=!showPy;$("toggleAllBtn").textContent=showPy?"Hide pinyin":"Show pinyin";setTranslations();}
+function toggleEnglish(){showEn=!showEn;$("englishBtn").textContent=showEn?"Hide English":"Show English";setTranslations();}
+function revealSentence(i){currentSentence=i;const s=currentStory.sentences[i];$("translation").hidden=false;$("translationRows").innerHTML='<div><b>'+s.zh+'</b><p class="py">'+s.py+'</p><p class="en">'+s.en+'</p></div>';$("wordPop").hidden=true;document.querySelectorAll(".sentence").forEach((el,n)=>el.classList.toggle("current",n===i));}
+function showWord(w){$("wordPop").hidden=false;$("wordPop").innerHTML='<div class="han">'+w[0]+'</div><div class="py">'+w[1]+'</div><div class="en">'+w[2]+'</div><div class="word-actions"><button class="btn" id="wordSpeak">🔊 Hear word</button><button class="btn" id="saveWord">'+(saved.some(x=>x[0]===w[0])?'✓ Saved':'＋ Save word')+'</button></div>';$("wordSpeak").onclick=()=>speakText(w[0]);$("saveWord").onclick=()=>{if(!saved.some(x=>x[0]===w[0]))saved.push(w);else saved=saved.filter(x=>x[0]!==w[0]);localStorage.setItem("harvey-reader-saved",JSON.stringify(saved));showWord(w);updateSaved();};}
+function updateSaved(){$("savedCount").textContent=saved.length+" saved word"+(saved.length===1?"":"s");}
+function chineseVoice(){const voices=speechSynthesis.getVoices();return voices.find(v=>/^zh-CN/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));}
+function voiceStatus(){const v=chineseVoice();$("voiceStatus").textContent=v?"Voice: "+v.name:"No Mandarin voice detected";$("voiceStatus").title=v?v.lang:"Install/download a Chinese voice in device settings if available.";}
+function speakText(text,onend){if(!("speechSynthesis" in window)){alert("Speech playback is not supported in this browser.");return;}speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(text);utterance.lang="zh-CN";utterance.rate=Number($("rate").value);const v=chineseVoice();if(v)utterance.voice=v;utterance.onend=()=>{if(onend)onend();};utterance.onerror=()=>{setPlaying(false);};speechSynthesis.speak(utterance);}
+function setPlaying(v){playing=v;$("playBtn").textContent=v?"▶ Restart reading":"▶ Read aloud";$("pauseBtn").disabled=!v;$("stopBtn").disabled=!v;}
+function playStory(){if(!("speechSynthesis" in window)){alert("Speech playback is not supported in this browser.");return;}stopVoice();playing=true;paused=false;queueIndex=0;$("playBtn").textContent="▶ Restart reading";$("pauseBtn").disabled=false;$("stopBtn").disabled=false;readNext();}
+function readNext(){if(!playing||paused)return;if(queueIndex>=currentStory.sentences.length){setPlaying(false);document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("current"));return;}const i=queueIndex;revealSentence(i);const s=currentStory.sentences[i];utterance=new SpeechSynthesisUtterance(s.zh);utterance.lang="zh-CN";utterance.rate=Number($("rate").value);const v=chineseVoice();if(v)utterance.voice=v;utterance.onend=()=>{if(playing&&!paused){queueIndex++;readNext();}};utterance.onerror=()=>setPlaying(false);speechSynthesis.speak(utterance);}
+function pauseVoice(){if(!playing)return;if(paused){speechSynthesis.resume();paused=false;$("pauseBtn").textContent="Ⅱ Pause";}else{speechSynthesis.pause();paused=true;$("pauseBtn").textContent="▶ Resume";}}
+function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel();playing=false;paused=false;setPlaying(false);$("pauseBtn").textContent="Ⅱ Pause";document.querySelectorAll(".sentence").forEach(x=>x.classList.remove("current"));}
+$("levels").addEventListener("click",e=>{const b=e.target.closest("[data-level]");if(!b)return;currentLevel=Number(b.dataset.level);const first=stories.find(s=>s.level===currentLevel);if(first)currentStory=first;renderLevels();renderStory();});
+$("storyList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;currentStory=stories.find(s=>s.id===b.dataset.id);renderStory();});
+$("search").addEventListener("input",renderList);
+$("storyText").addEventListener("click",e=>{const el=e.target.closest("[data-sentence]");if(!el)return;const i=Number(el.dataset.sentence);revealSentence(i);const s=currentStory.sentences[i];const word=s.words.find(w=>s.zh.includes(w[0]));if(word)showWord(word);});
+$("storyText").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const el=e.target.closest("[data-sentence]");if(el){e.preventDefault();el.click();}}});
+$("playBtn").onclick=playStory;$("pauseBtn").onclick=pauseVoice;$("stopBtn").onclick=stopVoice;$("toggleAllBtn").onclick=togglePinyin;$("englishBtn").onclick=toggleEnglish;
+if("speechSynthesis" in window){voiceStatus();speechSynthesis.onvoiceschanged=voiceStatus;}else $("voiceStatus").textContent="Voice playback unavailable";
+renderLevels();renderStory();updateSaved();
+</script>
+</body>
+</html>
