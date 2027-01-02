@@ -25,7 +25,7 @@ const seed=[
 ];
 let lessons=[...seed,...JSON.parse(localStorage.getItem('harveyMandarinLessons')||'[]')];let active=lessons[0]?.id;let filter='All';let editing=null;
 const $=id=>document.getElementById(id);
-function persist(){localStorage.setItem('harveyMandarinLessons',JSON.stringify(lessons.filter(x=>!x.seed)));}
+function persist(){localStorage.setItem('harveyMandarinLessons',JSON.stringify(lessons.filter(x=>x.custom)));}
 function renderFilters(){let cats=['All',...new Set(lessons.map(x=>x.category))];$('filters').innerHTML=cats.map(c=>'<button class="filter '+(filter===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join('');$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderList()})}
 function renderList(){renderFilters();let q=$('search').value.toLowerCase();let items=lessons.filter(x=>(filter==='All'||x.category===filter)&&[x.title,x.phrase,x.notes,x.category].join(' ').toLowerCase().includes(q));$('lessonList').innerHTML=items.length?items.map(x=>'<button class="lesson-item '+(active===x.id?'active':'')+'" data-id="'+x.id+'"><b>'+esc(x.title)+'</b><span>'+esc(x.category)+' · '+esc(x.phrase||'Lesson notes')+'</span></button>').join(''):'<div class="empty">No matching lessons.</div>'; $('lessonList').querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.id;renderList();renderContent()})}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
